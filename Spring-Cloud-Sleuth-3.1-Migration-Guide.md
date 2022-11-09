@@ -1,0 +1,37 @@
+# High-Level Overview
+
+We've moved the API code from Sleuth to Micrometer Tracing. The Brave and OpenTelemetry bridges have their respective modules in Micrometer Tracing. 
+
+The Autoconfiguration of Brave and OpenTelemetry Tracer got moved to Spring Boot. So did autoconfiguration for Zipkin and Wavefront reporters for both tracers.
+
+The default Tracer now is OpenTelemetry tracer, the default Trace Id format is 128 bit and default Context Propagation format is W3C.
+
+The instrumentation code and its autoconfiguration got moved to respective projects (e.g. Web instrumentation is now in Spring Web and Spring Boot autconfigures that).
+
+# Spring Cloud Sleuth API migration
+
+The whole [Spring Cloud Sleuth API](https://github.com/spring-cloud/spring-cloud-sleuth/tree/3.1.x/spring-cloud-sleuth-api) module got pretty much moved to [Micrometer Tracing](https://github.com/micrometer-metrics/tracing/tree/main/micrometer-tracing). That means that in the vast majority of places you should just change the package from `org.springframework.cloud.sleuth` to io.micrometer.tracing`.
+
+# Autoconfiguration
+
+Parts of the [Spring Cloud Sleuth Autoconfigure](https://github.com/spring-cloud/spring-cloud-sleuth/tree/3.1.x/spring-cloud-sleuth-autoconfigure) and [Spring Cloud Sleuth OTel Autoconfigure](https://github.com/spring-projects-experimental/spring-cloud-sleuth-otel/tree/main/spring-cloud-sleuth-otel-autoconfigure) modules got moved to:
+
+- [Boot 3 Brave Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/BraveAutoConfiguration.java)
+- [Boot 3 Zipkin Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/zipkin/ZipkinAutoConfiguration.java)
+- [Boot 3 Wavefront Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/wavefront/WavefrontTracingAutoConfiguration.java)
+
+= Instrumentations
+
+You have to check each project for their Micrometer Observation configuration.
+
+== Async Instrumentation
+
+Spring Cloud Sleuth came with a bunch of executor / executor service instrumentations that would propagate the tracing context together with a creation of a span. With the new releases of Micrometer we come to the conclusion that we have to separate those two approaches. 
+
+This is why we have the [Context Propagation](https://github.com/micrometer-metrics/context-propagation) library that will propagate objects (thread locals) through various means of communication (you can read more about it in the [Context Propagation Docs](https://micrometer.io/docs/contextPropagation).
+
+To wrap executors just use the `ContextExecutorService.wrap()` or `ContextScheduledExecutorService.wrap()` methods. You can also use `ContextSnapshot.wrap()` methods to wrap Runnables or Callables.
+
+= Samples
+
+[Spring Cloud Sleuth Samples](https://github.com/spring-cloud-samples/spring-cloud-sleuth-samples/) got migrated to [Micrometer Samples](https://github.com/micrometer-metrics/micrometer-samples).
