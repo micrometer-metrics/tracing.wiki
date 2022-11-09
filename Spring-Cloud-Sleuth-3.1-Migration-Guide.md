@@ -20,11 +20,11 @@ Parts of the [Spring Cloud Sleuth Autoconfigure](https://github.com/spring-cloud
 - [Boot 3 Zipkin Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/zipkin/ZipkinAutoConfiguration.java)
 - [Boot 3 Wavefront Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/wavefront/WavefrontTracingAutoConfiguration.java)
 
-= Instrumentations
+# Instrumentations
 
 You have to check each project for their Micrometer Observation configuration.
 
-== Async Instrumentation
+## Async Instrumentation
 
 Spring Cloud Sleuth came with a bunch of executor / executor service instrumentations that would propagate the tracing context together with a creation of a span. With the new releases of Micrometer we come to the conclusion that we have to separate those two approaches. 
 
@@ -32,6 +32,6 @@ This is why we have the [Context Propagation](https://github.com/micrometer-metr
 
 To wrap executors just use the `ContextExecutorService.wrap()` or `ContextScheduledExecutorService.wrap()` methods. You can also use `ContextSnapshot.wrap()` methods to wrap Runnables or Callables.
 
-= Samples
+# Samples
 
 [Spring Cloud Sleuth Samples](https://github.com/spring-cloud-samples/spring-cloud-sleuth-samples/) got migrated to [Micrometer Samples](https://github.com/micrometer-metrics/micrometer-samples).
