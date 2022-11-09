@@ -17,6 +17,7 @@ The whole [Spring Cloud Sleuth API](https://github.com/spring-cloud/spring-cloud
 Parts of the [Spring Cloud Sleuth Autoconfigure](https://github.com/spring-cloud/spring-cloud-sleuth/tree/3.1.x/spring-cloud-sleuth-autoconfigure) and [Spring Cloud Sleuth OTel Autoconfigure](https://github.com/spring-projects-experimental/spring-cloud-sleuth-otel/tree/main/spring-cloud-sleuth-otel-autoconfigure) modules got moved to:
 
 - [Boot 3 Brave Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/BraveAutoConfiguration.java)
+- [Boot 3 OpenTelemetry Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/OpenTelemetryAutoConfiguration.java)
 - [Boot 3 Zipkin Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/zipkin/ZipkinAutoConfiguration.java)
 - [Boot 3 Wavefront Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/wavefront/WavefrontTracingAutoConfiguration.java)
 
