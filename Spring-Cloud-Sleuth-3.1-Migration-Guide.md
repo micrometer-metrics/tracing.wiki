@@ -10,7 +10,7 @@ The instrumentation code and its autoconfiguration got moved to respective proje
 
 # Spring Cloud Sleuth API migration
 
-The whole [Spring Cloud Sleuth API](https://github.com/spring-cloud/spring-cloud-sleuth/tree/3.1.x/spring-cloud-sleuth-api) module got pretty much moved to [Micrometer Tracing](https://github.com/micrometer-metrics/tracing/tree/main/micrometer-tracing). That means that in the vast majority of places you should just change the package from `org.springframework.cloud.sleuth` to io.micrometer.tracing`.
+The whole [Spring Cloud Sleuth API](https://github.com/spring-cloud/spring-cloud-sleuth/tree/3.1.x/spring-cloud-sleuth-api) module got pretty much moved to [Micrometer Tracing](https://github.com/micrometer-metrics/tracing/tree/main/micrometer-tracing). That means that in the vast majority of places you should just change the package from `org.springframework.cloud.sleuth` to `io.micrometer.tracing`.
 
 # Autoconfiguration
 
