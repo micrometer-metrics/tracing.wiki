@@ -6,9 +6,11 @@ The Autoconfiguration of Brave and OpenTelemetry Tracer got moved to Spring Boot
 
 The default Tracer now is OpenTelemetry tracer, the default Trace Id format is 128 bit and default Context Propagation format is W3C. By default we don't support joined spans (this means that when you have e.g. an HTTP span, you will no longer see the same span being there on the client and sender side, you will see two separate spans now).
 
-Since the default propagation format is `w3c` you should set in your Sleuth & Boot 2.x application `spring.sleuth.propagation.type=w3c,b3` so that you publish the headers in 2 formats. One for the current Boot 2.x applications (b3) and one for the new Boot 3.x applications (w3c).
-
 The instrumentation code and its autoconfiguration got moved to respective projects (e.g. Web instrumentation is now in Spring Web and Spring Boot autconfigures that).
+
+# Context Propagation
+
+Since the default propagation format is `w3c` you should set in your Sleuth & Boot 2.x application `spring.sleuth.propagation.type=w3c,b3` so that you publish the headers in 2 formats. One for the current Boot 2.x applications (b3) and one for the new Boot 3.x applications (w3c).
 
 # Spring Cloud Sleuth API migration
 
