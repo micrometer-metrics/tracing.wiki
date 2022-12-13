@@ -37,7 +37,7 @@ This is why we have the [Context Propagation](https://github.com/micrometer-metr
 
 To wrap executors just use the `ContextExecutorService.wrap()` or `ContextScheduledExecutorService.wrap()` methods. You can also use `ContextSnapshot.wrap()` methods to wrap Runnables or Callables.
 
-Example of setup for enabling Async Servlets and Async processing
+Example of setup for enabling Async Servlets and Async processing with Spring.
 
 ```java
 @Configuration(proxyBeanMethods = false)
