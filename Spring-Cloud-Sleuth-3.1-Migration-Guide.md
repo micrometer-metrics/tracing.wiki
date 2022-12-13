@@ -37,6 +37,51 @@ This is why we have the [Context Propagation](https://github.com/micrometer-metr
 
 To wrap executors just use the `ContextExecutorService.wrap()` or `ContextScheduledExecutorService.wrap()` methods. You can also use `ContextSnapshot.wrap()` methods to wrap Runnables or Callables.
 
+Example of setup for enabling Async Servlets and Async processing
+
+```java
+@Configuration(proxyBeanMethods = false)
+class CommonConfiguration {
+
+    // Example of Async Servlets setup
+    @Configuration(proxyBeanMethods = false)
+    @EnableAsync
+    static class AsyncConfig implements AsyncConfigurer, WebMvcConfigurer {
+        @Override
+        public Executor getAsyncExecutor() {
+            return ContextExecutorService.wrap(Executors.newCachedThreadPool(), ContextSnapshot::captureAll);
+        }
+
+        @Override
+        public void configureAsyncSupport(AsyncSupportConfigurer configurer) {
+            configurer.setTaskExecutor(new SimpleAsyncTaskExecutor(r -> new Thread(ContextSnapshot.captureAll().wrap(r))));
+        }
+    }
+
+
+    /**
+     * NAME OF THE BEAN IS IMPORTANT!
+     * <p>
+     * We need to wrap this for @Async related things to propagate the context.
+     *
+     * @see EnableAsync
+     */
+    // [Observability] instrumenting executors
+    @Bean(name = "taskExecutor", destroyMethod = "shutdown")
+    ThreadPoolTaskScheduler threadPoolTaskScheduler() {
+        ThreadPoolTaskScheduler threadPoolTaskScheduler = new ThreadPoolTaskScheduler() {
+            @Override
+            protected ExecutorService initializeExecutor(ThreadFactory threadFactory, RejectedExecutionHandler rejectedExecutionHandler) {
+                ExecutorService executorService = super.initializeExecutor(threadFactory, rejectedExecutionHandler);
+                return ContextExecutorService.wrap(executorService, ContextSnapshot::captureAll);
+            }
+        };
+        threadPoolTaskScheduler.initialize();
+        return threadPoolTaskScheduler;
+    }
+}
+```
+
 # Samples
 
 [Spring Cloud Sleuth Samples](https://github.com/spring-cloud-samples/spring-cloud-sleuth-samples/) got migrated to [Micrometer Samples](https://github.com/micrometer-metrics/micrometer-samples).
