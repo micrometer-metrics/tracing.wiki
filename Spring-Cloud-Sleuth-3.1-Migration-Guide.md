@@ -31,9 +31,9 @@ You have to check each project for their Micrometer Observation configuration.
 
 ## Async Instrumentation
 
-Spring Cloud Sleuth came with a bunch of executor / executor service instrumentations that would propagate the tracing context together with a creation of a span. With the new releases of Micrometer we come to the conclusion that we have to separate those two approaches. 
+Spring Cloud Sleuth came with a bunch of executor / executor service instrumentations (e.g. `LazyTraceExecutor`) that would propagate the tracing context together with a creation of a span . With the new releases of Micrometer we come to the conclusion that we have to separate those two approaches. 
 
-This is why we have the [Context Propagation](https://github.com/micrometer-metrics/context-propagation) library that will propagate objects (thread locals) through various means of communication (you can read more about it in the [Context Propagation Docs](https://micrometer.io/docs/contextPropagation).
+This is why we have the [Context Propagation](https://github.com/micrometer-metrics/context-propagation) library that will propagate objects (thread locals) through various means of communication (you can read more about it in the [Context Propagation Docs](https://micrometer.io/docs/contextPropagation). You don't have to add Context Propagation JAR manually if you're adding Micrometer Tracing library - that will come in as a transitive dependency.
 
 To wrap executors just use the `ContextExecutorService.wrap()` or `ContextScheduledExecutorService.wrap()` methods. You can also use `ContextSnapshot.wrap()` methods to wrap Runnables or Callables.
 
