@@ -25,6 +25,13 @@ Parts of the [Spring Cloud Sleuth Autoconfigure](https://github.com/spring-cloud
 - [Boot 3 Zipkin Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/zipkin/ZipkinAutoConfiguration.java)
 - [Boot 3 Wavefront Autoconfiguration](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-actuator-autoconfigure/src/main/java/org/springframework/boot/actuate/autoconfigure/tracing/wavefront/WavefrontTracingAutoConfiguration.java)
 
+# Log pattern
+
+Spring Cloud Sleuth had a [TraceEnvironmentPostProcessor](https://github.com/spring-cloud/spring-cloud-sleuth/blob/3.1.x/spring-cloud-sleuth-autoconfigure/src/main/java/org/springframework/cloud/sleuth/autoconfig/TraceEnvironmentPostProcessor.java) that would set the logging pattern that would contain trace and span ids. With Micrometer Tracing and Boot 3.0 you need to set it yourself e.g. like this
+
+```yml
+logging.pattern.level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+```
 # Instrumentations
 
 You have to check each project for their Micrometer Observation configuration.
