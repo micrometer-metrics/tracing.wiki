@@ -89,6 +89,10 @@ class CommonConfiguration {
 }
 ```
 
+## Reactor
+
+We no longer auto-instrument Project Reactor, you have to do that manually. Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries) for more information. 
+
 # Samples
 
 [Spring Cloud Sleuth Samples](https://github.com/spring-cloud-samples/spring-cloud-sleuth-samples/) got migrated to [Micrometer Samples](https://github.com/micrometer-metrics/micrometer-samples).
