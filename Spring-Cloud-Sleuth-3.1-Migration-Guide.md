@@ -103,7 +103,7 @@ Please read [this section of the Micrometer docs](https://micrometer.io/docs/obs
 
 ### Before Reactor 3.5.3
 
-We no longer auto-instrument Project Reactor, you have to do that manually. Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries#instrumentation_of_reactive_libraries_before_reactor_3_5_3) for more information. 
+We did not auto-instrument Project Reactor, you had to do that manually. Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries#instrumentation_of_reactive_libraries_before_reactor_3_5_3) for more information. 
 
 # Samples
 
