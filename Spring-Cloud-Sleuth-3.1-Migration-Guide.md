@@ -99,6 +99,8 @@ Reactor comes with a hook that automatically will setup context propagation. It'
 Hooks.enableAutomaticContextPropagation();
 ```
 
+If performance of this approach is not satisfactory, please verify whether disabling the hook and explicitly using `handle` or `tap` operators improves the performance.
+
 Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries#instrumentation_of_reactive_libraries_after_reactor_3_5_3) for more information. 
 
 ### Before Reactor 3.5.3
