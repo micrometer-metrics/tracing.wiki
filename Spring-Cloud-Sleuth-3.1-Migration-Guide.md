@@ -91,7 +91,19 @@ class CommonConfiguration {
 
 ## Reactor
 
-We no longer auto-instrument Project Reactor, you have to do that manually. Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries) for more information. 
+### After Reactor 3.5.3
+
+Reactor comes with a hook that automatically will setup context propagation. It's enough to call
+
+```java
+Hooks.enableAutomaticContextPropagation();
+```
+
+Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries#instrumentation_of_reactive_libraries_after_reactor_3_5_3) for more information. 
+
+### Before Reactor 3.5.3
+
+We no longer auto-instrument Project Reactor, you have to do that manually. Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries#instrumentation_of_reactive_libraries_before_reactor_3_5_3) for more information. 
 
 # Samples
 
