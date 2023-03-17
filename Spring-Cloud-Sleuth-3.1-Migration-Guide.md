@@ -82,6 +82,12 @@ class CommonConfiguration {
                 ExecutorService executorService = super.initializeExecutor(threadFactory, rejectedExecutionHandler);
                 return ContextExecutorService.wrap(executorService, ContextSnapshot::captureAll);
             }
+
+
+                @Override
+                public ScheduledExecutorService getScheduledExecutor() throws IllegalStateException {
+                    return ContextScheduledExecutorService.wrap(super.getScheduledExecutor());
+                }
         };
         threadPoolTaskScheduler.initialize();
         return threadPoolTaskScheduler;
