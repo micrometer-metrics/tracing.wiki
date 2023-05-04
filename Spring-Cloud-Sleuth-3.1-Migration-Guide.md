@@ -12,6 +12,11 @@ The instrumentation code and its autoconfiguration got moved to respective proje
 
 Since the default propagation format is `w3c` you should set in your Sleuth & Boot 2.x application `spring.sleuth.propagation.type=w3c,b3` so that you publish the headers in 2 formats. One for the current Boot 2.x applications (b3) and one for the new Boot 3.x applications (w3c).
 
+Since Boot 3.0 disallows joined spans and sets trace id to be of 128 bit, set the same configuration on the Sleuth side.
+
+- `spring.sleuth.traceId128=true`
+- `spring.sleuth.supportsJoin=false`
+
 # Spring Cloud Sleuth API migration
 
 The whole [Spring Cloud Sleuth API](https://github.com/spring-cloud/spring-cloud-sleuth/tree/3.1.x/spring-cloud-sleuth-api) module got pretty much moved to [Micrometer Tracing](https://github.com/micrometer-metrics/tracing/tree/main/micrometer-tracing). That means that in the vast majority of places you should just change the package from `org.springframework.cloud.sleuth` to `io.micrometer.tracing`.
