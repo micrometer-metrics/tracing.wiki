@@ -10,7 +10,7 @@ The instrumentation code and its autoconfiguration got moved to respective proje
 
 # Context Propagation
 
-Since the default propagation format is `w3c` you should set in your Sleuth & Boot 2.x application `spring.sleuth.propagation.type=w3c,b3` so that you publish the headers in 2 formats. One for the current Boot 2.x applications (b3) and one for the new Boot 3.x applications (w3c).
+Since the default propagation format is `w3c` and in Spring Boot 3.0 we don't support multiple propagation types, you should set in your Sleuth & Boot 2.x application `spring.sleuth.propagation.type=w3c,b3` so that you publish the headers in 2 formats. One for the current Boot 2.x applications (b3) and one for the new Boot 3.x applications (w3c).
 
 Since Boot 3.0 disallows joined spans and sets trace id to be of 128 bit, set the same configuration on the Sleuth side.
 
