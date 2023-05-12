@@ -118,6 +118,10 @@ Please read [this section of the Micrometer docs](https://micrometer.io/docs/obs
 
 We did not auto-instrument Project Reactor, you had to do that manually. Please read [this section of the Micrometer docs](https://micrometer.io/docs/observation#instrumentation_of_reactive_libraries_before_reactor_3_5_3) for more information. 
 
+# Testing
+
+With Spring Cloud Sleuth, in your tests you had implementation of `Tracer` available in your Spring Context. With Micrometer Tracing and Boot 3.0 you need to annotate your test class with `@AutoConfigureObservability` to have the proper `Tracer` injected (otherwise it won't be available). You can read more about it [here](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#features.testing.spring-boot-applications.tracing)
+
 # Samples
 
 [Spring Cloud Sleuth Samples](https://github.com/spring-cloud-samples/spring-cloud-sleuth-samples/) got migrated to [Micrometer Samples](https://github.com/micrometer-metrics/micrometer-samples).
