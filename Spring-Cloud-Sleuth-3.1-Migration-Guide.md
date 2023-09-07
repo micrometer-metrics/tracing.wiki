@@ -49,7 +49,7 @@ This is why we have the [Context Propagation](https://github.com/micrometer-metr
 
 To wrap executors just use the `ContextExecutorService.wrap()` or `ContextScheduledExecutorService.wrap()` methods. You can also use `ContextSnapshot.wrap()` methods to wrap Runnables or Callables.
 
-Example of setup for enabling Async Servlets and Async processing with Spring.
+Example of setup for enabling Async Servlets and Async processing with Spring. Since this API is evolving please check the [Context Propagation](https://micrometer.io/docs/contextPropagation) documentation page for the latest API examples. 
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -66,7 +66,7 @@ class CommonConfiguration {
 
         @Override
         public void configureAsyncSupport(AsyncSupportConfigurer configurer) {
-            configurer.setTaskExecutor(new SimpleAsyncTaskExecutor(r -> new Thread(ContextSnapshot.captureAll().wrap(r))));
+            configurer.setTaskExecutor(new SimpleAsyncTaskExecutor(r -> new Thread(ContextSnapshotFactory.builder().build().captureAll().wrap(r))));
         }
     }
 
