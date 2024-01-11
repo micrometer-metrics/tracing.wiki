@@ -8,6 +8,8 @@ For Spring Boot 3.0 the default Trace Id format is 128 bit and default Context P
 
 The instrumentation code and its autoconfiguration got moved to respective projects (e.g. Web instrumentation is now in Spring Web and Spring Boot autconfigures that).
 
+Please read the [documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html#actuator.observability) with regards to the new Observation API.
+
 # Context Propagation
 
 Since the default propagation format is `w3c` and in Spring Boot 3.0 we don't support multiple propagation types, you should set in your Sleuth & Boot 2.x application `spring.sleuth.propagation.type=w3c,b3` so that you publish the headers in 2 formats. One for the current Boot 2.x applications (b3) and one for the new Boot 3.x applications (w3c).
