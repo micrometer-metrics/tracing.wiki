@@ -1,0 +1,32 @@
+== OpenTelemetry Baggage Injection Changes
+
+In Micrometer Tracing 1.8.0, `BaggageTextMapPropagator` reads baggage from the OTel `Context` passed to `inject`, instead of `BaggageManager.getAllBaggage()` (https://github.com/micrometer-metrics/tracing/issues/1617[#1617]).
+Configured remote-field headers now use the same baggage as the W3C `baggage` header, whose behavior is unchanged.
+
+=== Details
+
+`OtelPropagator.inject(TraceContext, ...)` uses current OTel baggage for remote-field headers without adding or overriding values from baggage retained by the current `TraceContext`.
+Tracing identity still comes from the supplied `TraceContext`.
+
+Baggage stored with a span by deprecated `createBaggage(name, value)` or `Baggage.set(...)` calls is no longer injected unless it is also current.
+Use a baggage scope around the outgoing operation:
+
+[source,java]
+----
+try (BaggageInScope baggage = tracer.createBaggageInScope("locale", "fr-FR")) {
+    sendRequest();
+}
+----
+
+The baggage must be current when headers are injected.
+For asynchronous work, propagate the context to that execution; see https://docs.micrometer.io/tracing/reference/configuring.html#_context_propagation_with_micrometer_tracing[Context Propagation with Micrometer Tracing].
+
+Non-deprecated APIs can also be affected when scoped and retained values differ.
+For example, a native OTel baggage scope overriding retained `locale=en-US` with `fr-FR` now sends `fr-FR` in both header formats (i.e., `BaggageTextMapPropagator` and `W3CBaggagePropagator`).
+The same applies to Micrometer baggage scopes targeting another span.
+
+=== Constructor Deprecation
+
+Prefer `new BaggageTextMapPropagator(remoteFields)`.
+The two-argument constructor remains available but is deprecated, and its `BaggageManager` argument is ignored.
+Custom baggage-manager values must be present in the OTel context being injected.
