@@ -1,4 +1,4 @@
-== OpenTelemetry Baggage Injection Changes
+== OpenTelemetry Baggage Propagation Changes
 
 In Micrometer Tracing 1.8.0, `BaggageTextMapPropagator` reads baggage from the OTel `Context` passed to `inject`, instead of `BaggageManager.getAllBaggage()` (https://github.com/micrometer-metrics/tracing/issues/1617[#1617]).
 Configured remote-field headers now use the same baggage as the W3C `baggage` header, whose behavior is unchanged.
