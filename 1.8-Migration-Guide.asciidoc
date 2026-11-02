@@ -39,17 +39,16 @@ Retrieving an existing baggage entry with `tracer.getBaggage(name)` no longer co
 Previously, retrieving a field configured in `OtelBaggageManager`'s `tagFields` could add a tag or overwrite an existing span attribute, even if the returned baggage handle was never used.
 The overload taking an explicit `TraceContext` did not have this side effect.
 
-Configured baggage tags are applied when a baggage value is explicitly set or put in scope.
+Configured baggage tags are applied when a baggage value is explicitly set or created in scope.
 Both `createBaggageInScope(...)` overloads continue to tag the current span.
-Calling `makeCurrent()` on an existing baggage handle now tags the span that is current when the scope is opened, including handles obtained with `getBaggage(traceContext, name)`.
-If a handle is retrieved under one span and activated under another, the latter span receives the tag.
+Calling the no-argument `makeCurrent()` on an existing baggage handle does not tag any span, including handles obtained with `getBaggage(traceContext, name)`.
 Closing the scope restores baggage; it does not restore the span's previous tag value.
 
-If application code relied on a baggage lookup to apply a tag, open a baggage scope for the operation:
+If application code relied on a baggage lookup to apply a tag, create the baggage in scope for the operation:
 
 [source,java]
 ----
-try (BaggageInScope baggage = tracer.getBaggage("locale").makeCurrent()) {
+try (BaggageInScope baggage = tracer.createBaggageInScope("locale", locale)) {
     generateReport();
 }
 ----
