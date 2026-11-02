@@ -33,10 +33,8 @@ Custom baggage-manager values must be present in the OTel context being injected
 
 == OpenTelemetry Baggage Reads and Span Tags
 
-NOTE: This change is proposed for Micrometer Tracing 1.8.0 in https://github.com/micrometer-metrics/tracing/pull/1639[#1639].
-
-Retrieving an existing baggage entry with `tracer.getBaggage(name)` no longer copies its value to the current span's tags.
-Previously, retrieving a field configured in `OtelBaggageManager`'s `tagFields` could add a tag or overwrite an existing span attribute, even if the returned baggage handle was never used.
+Previously, retrieving baggage configured in `tagFields` on `OtelBaggageManager` could add a tag or overwrite an existing span attribute, even if the returned baggage handle was never used.
+Now, retrieving an existing baggage entry with `tracer.getBaggage(name)` no longer copies its value to the current span's tags.
 The overload taking an explicit `TraceContext` did not have this side effect.
 
 Configured baggage tags are applied when a baggage value is explicitly set or created in scope.
